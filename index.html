@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Untuk Akmal</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;800&family=Lora:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#1b1240;--ink:#fff4e6;--gold:#ffc857;--pink:#ff7aa2;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink)}
+body{font-family:'Baloo 2',system-ui,sans-serif;text-align:center}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+main{position:relative;max-width:28rem;margin:auto;padding:18vh 24px 48px}
+h1{font-size:clamp(2.4rem,11vw,3.6rem);line-height:1.05;margin:0 0 24px;color:var(--gold)}
+p{font-family:'Lora',Georgia,serif;font-weight:500;font-size:1.2rem;line-height:1.7;margin:0 0 20px}
+button{font:800 1.2rem 'Baloo 2',system-ui,sans-serif;background:var(--pink);color:var(--bg);border:0;border-radius:99px;padding:14px 32px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+[hidden]{display:none}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<main>
+<section id="a">
+<h1>Akmal, ada surat untuk awak</h1>
+<p>Daripada orang yang kenal awak sejak darjah 2.</p>
+<button id="open">Buka surat</button>
+</section>
+<section id="b" hidden>
+<h1>Selamat Tahun Baru 2027, sayang</h1>
+<p>I love you, my only bidadari.</p>
+<p>Kalau lah masa boleh diundurkan, saya nak awak jadi milik saya from the very first day saya kenal awak, masa darjah 2 dulu.</p>
+<p>Thank you sebab stay dengan saya, masa senang and masa susah.</p>
+<p>Sayang, I can’t wait nak kahwin dengan awak. Saya harap bila saya masuk alam kerja nanti, lepas intern, semua urusan untuk kahwinkan awak dipermudahkan. Aamiin.</p>
+<p>Happy New Year, sayang. In every year yang akan datang, I still choose you.</p>
+<p>Yours, always,<br>Syauqi</p>
+<button id="more">bunga api new year sobak</button>
+</section>
+</main>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d');let s=[];
+function size(){c.width=innerWidth;c.height=innerHeight}size();addEventListener('resize',size);
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function boom(){const px=Math.random()*c.width,py=Math.random()*c.height*.5,col=['#ffc857','#ff7aa2','#7ae7ff','#fff4e6'][Math.random()*4|0];
+for(let i=0;i<48;i++){const a=i/48*6.283,v=1+Math.random()*3;s.push({x:px,y:py,dx:Math.cos(a)*v,dy:Math.sin(a)*v,l:1,col})}}
+function draw(){x.clearRect(0,0,c.width,c.height);s=s.filter(p=>p.l>0);for(const p of s){p.x+=p.dx;p.y+=p.dy;p.dy+=.03;p.l-=.014;x.globalAlpha=Math.max(p.l,0);x.fillStyle=p.col;x.beginPath();x.arc(p.x,p.y,2.4,0,7);x.fill()}requestAnimationFrame(draw)}
+draw();
+function show(){if(calm)return;for(let i=0;i<6;i++)setTimeout(boom,i*350)}
+document.getElementById('open').onclick=()=>{document.getElementById('a').hidden=true;document.getElementById('b').hidden=false;show()};
+document.getElementById('more').onclick=show;
+</script>
+</body>
+</html>
